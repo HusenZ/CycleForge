@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cycleforge"
+version = "1.0.0"
+description = "Cycle-level out-of-order multicore RV64I simulator with MESI coherence and an SC memory model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+cycleforge = "cycleforge.cli:main"
+
+[tool.setuptools]
+packages = ["cycleforge", "cycleforge.core", "cycleforge.memory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
