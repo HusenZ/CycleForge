@@ -285,7 +285,8 @@ class Assembler:
 
     def assemble(self, src: str) -> Program:
         stmts = self._parse(src)
-        # Pass 1 computes addresses; pass 2 emits with every symbol known.
+        # The sizing run assigns addresses to labels; the emitting run encodes
+        # instructions using the complete symbol table.
         symbols = self._pass(stmts, {}, final=False)
         self._pass(stmts, symbols, final=True)
         text, data = self._sections["text"].data, self._sections["data"].data
@@ -303,7 +304,8 @@ class Assembler:
         self._final = final
 
         def lookup() -> dict[str, int]:
-            # In pass 2 every label is known; in pass 1 only those seen so far.
+            # Emitting run: the full symbol table.  Sizing run: only the labels
+            # defined above the current line.
             if final:
                 merged = dict(known)
                 merged.update(symbols)
@@ -338,7 +340,7 @@ class Assembler:
         return symbols
 
     def _value(self, expr: str, syms: dict[str, int]) -> int:
-        """Evaluate; in pass 1 unknown (forward) symbols evaluate to 0."""
+        """Evaluate; during the sizing run, forward references evaluate to 0."""
         try:
             return evaluate(expr, syms)
         except _Unresolved:
@@ -417,7 +419,7 @@ class Assembler:
             raise ValueError(f"{mnem} expects {n} operand(s), got {len(ops)}")
 
     def _instruction(self, m, ops, pc, syms) -> list[int]:
-        # Pass 1 only needs instruction counts, so it skips encoding (and its
+        # The sizing run only needs instruction counts, so it skips encoding (and its
         # range checks, which forward references would trip).
         E = isa.encode if self._final else (lambda *a, **k: 0)
         R = self._reg

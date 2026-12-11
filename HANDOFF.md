@@ -48,7 +48,7 @@ python3 -m venv .venv
 | Change pipeline timing | `CoreConfig` / `CacheConfig` / `MemoryConfig` in `config.py` | Keep bus latencies ≥ `hit_latency + 3` (the forward-progress argument in `core.py`) |
 | Add a statistic | Increment a `Counter` where the event happens | Surface it in `stats.format_stats` and `bench._row` |
 | Add a litmus test | `LITMUS_TESTS` in `litmus.py` | Rerun `cycleforge litmus --emit examples/litmus` |
-| Add a deliberate fault | `KNOWN_FAULTS` in `config.py` and a guarded branch in the code | Add a scenario in `tests/test_mutations.py` (a test fails until you do) |
+| Add a deliberate fault | `KNOWN_FAULTS` in `config.py` and a guarded branch in the code | Add a scenario in `tests/test_mutations.py`; `test_every_fault_has_a_scenario` fails while one is missing |
 
 ## Test map
 
